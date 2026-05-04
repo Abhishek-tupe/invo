@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Management – Complete Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #141720;
+    --card: #1a1e2a;
+    --border: #252a3a;
+    --gold: #d4a853;
+    --gold-light: #f0c97a;
+    --teal: #4ecdc4;
+    --red: #e05c5c;
+    --text: #e8e4d8;
+    --muted: #8a8fa8;
+    --highlight: #2a3045;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #0d0f14 0%, #1a1e2a 50%, #0d0f14 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(212,168,83,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 10%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(78,205,196,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .header h1 span { color: var(--gold); }
+  .header-sub {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 16px;
+  }
+  .badge-row {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  .badge-gold { background: rgba(212,168,83,0.15); color: var(--gold); border: 1px solid rgba(212,168,83,0.3); }
+  .badge-teal { background: rgba(78,205,196,0.12); color: var(--teal); border: 1px solid rgba(78,205,196,0.25); }
+  .badge-red  { background: rgba(224,92,92,0.12);  color: var(--red);  border: 1px solid rgba(224,92,92,0.25); }
+
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  nav a {
+    display: block; padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 1px;
+    color: var(--muted); text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 48px 32px; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--text);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-title .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    background: rgba(212,168,83,0.1);
+    border: 1px solid rgba(212,168,83,0.2);
+    padding: 3px 10px; border-radius: 4px;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: rgba(212,168,83,0.3); }
+  .q-card.hot { border-left: 3px solid var(--red); }
+  .q-card.warm { border-left: 3px solid var(--gold); }
+
+  .q-header {
+    background: var(--highlight);
+    padding: 16px 22px;
+    display: flex; align-items: flex-start; gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 600;
+    color: var(--gold);
+    background: rgba(212,168,83,0.12);
+    padding: 3px 9px; border-radius: 4px;
+    white-space: nowrap; margin-top: 2px;
+  }
+  .q-text {
+    font-size: 14px; font-weight: 600;
+    color: var(--text); line-height: 1.4;
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+  }
+  .hot-tag, .likely-tag {
+    margin-left: auto; white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1px;
+    padding: 3px 8px; border-radius: 4px;
+  }
+  .hot-tag  { background: rgba(224,92,92,0.15); color: var(--red); border: 1px solid rgba(224,92,92,0.3); }
+  .likely-tag { background: rgba(212,168,83,0.12); color: var(--gold); border: 1px solid rgba(212,168,83,0.25); }
+
+  .q-body { padding: 22px 24px; }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; color: var(--teal);
+    margin: 20px 0 8px;
+  }
+  h3:first-child { margin-top: 0; }
+
+  p { margin-bottom: 12px; color: var(--text); }
+
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+
+  .formula {
+    font-family: 'JetBrains Mono', monospace;
+    background: #111420;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--teal);
+    overflow-x: auto;
+  }
+
+  .solved {
+    background: #0e1a1a;
+    border: 1px solid rgba(78,205,196,0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .solved-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--teal);
+    letter-spacing: 2px; margin-bottom: 10px;
+  }
+  .step { margin-bottom: 8px; font-size: 14px; }
+  .step strong { color: var(--gold); }
+
+  table {
+    width: 100%; border-collapse: collapse;
+    margin: 14px 0; font-size: 13.5px;
+  }
+  th {
+    background: var(--highlight);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 1px;
+    padding: 10px 14px; text-align: left;
+    border: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+  /* PREDICTION SECTION */
+  .predict-box {
+    background: linear-gradient(135deg, #1a1208 0%, #1a1e2a 100%);
+    border: 1px solid rgba(212,168,83,0.4);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+  .predict-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .predict-sub {
+    color: var(--muted); font-style: italic;
+    margin-bottom: 24px; font-size: 14px;
+  }
+  .predict-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .predict-rank {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; font-weight: 600;
+    color: var(--gold); min-width: 36px;
+    line-height: 1;
+  }
+  .predict-content {}
+  .predict-q { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .predict-why { font-size: 12.5px; color: var(--muted); font-style: italic; }
+
+  .common-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px; margin-bottom: 32px;
+  }
+  .common-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px;
+  }
+  .common-card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--teal);
+    letter-spacing: 2px; margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .common-card ul { list-style: none; padding: 0; }
+  .common-card li {
+    font-size: 13px; padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .common-card li:last-child { border: none; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 600px) {
+    .header, .container { padding: 28px 16px; }
+    nav { padding: 0 8px; }
+    .q-body { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">📚 Exam Preparation · 8 Marks Each</div>
+  <h1>Investment <span>Management</span><br>Complete Study Guide</h1>
+  <p class="header-sub">In-depth answers · Common question analysis · Top 10 predictions</p>
+  <div class="badge-row">
+    <span class="badge badge-gold">35 Questions Covered</span>
+    <span class="badge badge-teal">8 Marks · ~2.5 Page Answers</span>
+    <span class="badge badge-red">🔥 Top 10 Predicted</span>
+  </div>
+</div>
+
+<nav>
+  <a href="#unit1">Unit 1: Basics</a>
+  <a href="#unit2">Unit 2: Risk & Return</a>
+  <a href="#unit3">Unit 3: Portfolio</a>
+  <a href="#unit4">Unit 4: Fundamental Analysis</a>
+  <a href="#unit5">Unit 5: Technical Analysis</a>
+  <a href="#common">Common Questions</a>
+  <a href="#predict">🔥 Top 10 Predictions</a>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════
+     UNIT 1: INVESTMENT BASICS
+═══════════════════════════════════════════ -->
+<div id="unit1"></div>
+<div class="section-title"><span class="num">UNIT 1</span> Investment Basics</div>
+
+<!-- Q2/24/27: Meaning & Features of Investment -->
+<div class="q-card hot">
+  <div class="q-header">
+    <span class="q-num">Q 2 / 24 / 27</span>
+    <span class="q-text">Define Investment. Explain its meaning, features, and objectives.</span>
+    <span class="hot-tag">🔥 HIGH FREQ</span>
+  </div>
+  <div class="q-body">
+    <h3>Meaning of Investment</h3>
+    <p>Investment refers to the commitment of funds or resources into assets, securities, or projects with the expectation of generating income or capital appreciation over time. In simple terms, investment is sacrificing present consumption for future benefits. It involves deploying money in a productive manner so that it grows and yields returns.</p>
+    <p>According to financial economists, investment is the employment of funds on assets to earn income or capital appreciation. Investment can be in financial assets (shares, bonds, debentures, mutual funds) or real assets (land, building, gold, machinery).</p>
+
+    <h3>Features of Investment</h3>
+    <ul>
+      <li><strong>Return:</strong> Every investment is made with the expectation of earning a return – either in the form of interest, dividend, rent, or capital gain. Return is the primary motivating factor.</li>
+      <li><strong>Risk:</strong> Investment always involves some degree of uncertainty or risk. Risk is the possibility that actual returns may differ from expected returns. Higher risk generally implies higher potential return.</li>
+      <li><strong>Safety:</strong> Investors prefer investments where the principal is safe. Safety refers to the protection of the invested amount from loss.</li>
+      <li><strong>Liquidity:</strong> Liquidity refers to how quickly and easily an investment can be converted into cash without significant loss of value. Shares listed on stock exchanges are highly liquid.</li>
+      <li><strong>Time Period:</strong> Investment is always made for a specific time period – short-term (less than 1 year), medium-term (1–5 years), or long-term (more than 5 years).</li>
+      <li><strong>Tax Benefits:</strong> Certain investments like PPF, ELSS, NSC offer tax deductions under Income Tax Act, making them attractive to investors.</li>
+      <li><strong>Marketability:</strong> Good investments should be easily buyable and sellable in the market without heavy transaction costs.</li>
+    </ul>
+
+    <h3>Objectives of Investment</h3>
+    <ul>
+      <li><strong>Capital Appreciation:</strong> Investors aim to grow their wealth by investing in assets whose value increases over time (e.g., real estate, equity shares).</li>
+      <li><strong>Regular Income:</strong> Many investors seek a steady income stream through dividends, interest, or rent (e.g., bonds, fixed deposits, rental property).</li>
+      <li><strong>Safety of Principal:</strong> Protecting the original invested amount from erosion or loss is a key objective, especially for risk-averse investors.</li>
+      <li><strong>Tax Saving:</strong> Investments in certain instruments help reduce tax liability and maximize post-tax returns.</li>
+      <li><strong>Liquidity:</strong> Maintaining adequate liquidity to meet emergencies without penalty.</li>
+      <li><strong>Hedge against Inflation:</strong> Investments like equity, real estate, and gold help protect purchasing power against inflation.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q3: Investment Process -->
+<div class="q-card warm">
+  <div class="q-header">
+    <span class="q-num">Q 3</span>
+    <span class="q-text">Explain the investment process in simple steps.</span>
+    <span class="likely-tag">LIKELY</span>
+  </div>
+  <div class="q-body">
+    <h3>The Investment Process – Step by Step</h3>
+    <p>The investment process is a systematic approach that guides investors from identifying their financial goals to managing their portfolio. It involves the following key steps:</p>
+
+    <h3>Step 1: Setting Investment Objectives</h3>
+    <p>The first step is to clearly define what the investor wants to achieve – income, capital growth, safety, or tax benefits. Objectives depend on the investor's age, income, risk tolerance, and time horizon. For example, a young professional may aim for long-term growth, while a retiree may prefer steady income and safety.</p>
+
+    <h3>Step 2: Assessing Risk Tolerance</h3>
+    <p>Every investor has a different capacity and willingness to bear risk. Risk tolerance depends on financial situation, psychological comfort with volatility, and investment time horizon. A high-risk investor may prefer equities; a low-risk investor may prefer bonds or FDs.</p>
+
+    <h3>Step 3: Asset Allocation</h3>
+    <p>Based on objectives and risk tolerance, the investor decides how to distribute funds across different asset classes – equities, bonds, real estate, gold, cash. Asset allocation is the most critical determinant of portfolio performance.</p>
+
+    <h3>Step 4: Security Analysis</h3>
+    <p>This involves evaluating individual securities using fundamental analysis (company financials, industry analysis, economy) and technical analysis (price charts, trends, volume). The goal is to identify undervalued or promising securities.</p>
+
+    <h3>Step 5: Portfolio Construction</h3>
+    <p>After selecting securities, the investor builds a portfolio – a combination of assets that provides the best risk-return trade-off. Diversification across sectors and asset classes is applied at this stage to reduce unsystematic risk.</p>
+
+    <h3>Step 6: Portfolio Evaluation</h3>
+    <p>The portfolio's performance is regularly monitored against benchmarks. Risk-adjusted measures like Sharpe Ratio or Treynor Ratio are used to evaluate whether the portfolio is meeting its objectives.</p>
+
+    <h3>Step 7: Portfolio Revision</h3>
+    <p>Based on evaluation, the portfolio is rebalanced – underperforming assets are sold and better opportunities are added. This is an ongoing, dynamic process that responds to market changes, economic conditions, and changing investor needs.</p>
+  </div>
+</div>
+
+<!-- Q4: Types of Investors -->
+<div class="q-card">
+  <div class="q-header">
+    <span class="q-num">Q 4</span>
+    <span class="q-text">Describe types of investors with examples.</span>
+  </div>
+  <div class="q-body">
+    <h3>Types of Investors</h3>
+
+    <h3>1. Individual / Retail Investors</h3>
+    <p>These are ordinary people who invest personal savings in securities like shares, mutual funds, bonds, or fixed deposits. They invest relatively small amounts and rely on brokers or financial advisors. Example: A salaried person investing monthly in SIP (Systematic Investment Plan).</p>
+
+    <h3>2. Institutional Investors</h3>
+    <p>These are large organizations that invest on behalf of others. They include mutual funds, insurance companies, pension funds, banks, and hedge funds. They invest large amounts and have significant market influence. Example: LIC investing in government bonds.</p>
+
+    <h3>3. Conservative (Risk-Averse) Investors</h3>
+    <p>These investors prioritize safety of capital over returns. They prefer low-risk instruments like Fixed Deposits, Government Securities, and PPF. Example: A retired person investing pension money in bank FDs.</p>
+
+    <h3>4. Aggressive (Risk-Tolerant) Investors</h3>
+    <p>These investors are willing to accept higher risk for higher returns. They invest in equities, derivatives, startups, and speculative assets. Example: A young entrepreneur investing in small-cap stocks.</p>
+
+    <h3>5. Moderate Investors</h3>
+    <p>These investors seek a balance between risk and return. They invest in a mix of equities and bonds. Example: A 35-year-old professional investing 60% in equity mutual funds and 40% in debt funds.</p>
+
+    <h3>6. Foreign Institutional Investors (FIIs) / FPIs</h3>
+    <p>These are investors from outside India who invest in Indian financial markets. Their entry and exit significantly affect market movements. Example: American pension funds investing in Indian equities.</p>
+
+    <table>
+      <tr><th>Type</th><th>Risk Tolerance</th><th>Preferred Instruments</th></tr>
+      <tr><td>Conservative</td><td>Low</td><td>FD, PPF, Govt. Bonds</td></tr>
+      <tr><td>Moderate</td><td>Medium</td><td>Balanced Funds, Blue-chip Stocks</td></tr>
+      <tr><td>Aggressive</td><td>High</td><td>Equities, Derivatives, Startups</td></tr>
+      <tr><td>Institutional</td><td>Varies</td><td>Diversified Portfolios</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Q5: Investment vs Speculation vs Gambling -->
+<div class="q-card warm">
+  <div class="q-header">
+    <span class="q-num">Q 5</span>
+    <span class="q-text">Explain the difference between investment, speculation, and gambling.</span>
+    <span class="likely-tag">LIKELY</span>
+  </div>
+  <div class="q-body">
+    <h3>Concept Overview</h3>
+    <p>Investment, speculation, and gambling all involve committing money with the expectation of gain, but they differ fundamentally in terms of risk, time horizon, analysis, and intent.</p>
+
+    <h3>Investment</h3>
+    <p>Investment is the deployment of funds in assets with careful analysis, long time horizon, moderate risk, and reasonable expectation of return. Investors rely on fundamental factors like company performance, economic conditions, and industry trends. The focus is on safety of principal, regular income, and long-term wealth creation. Example: Buying shares of TCS based on its strong earnings and holding them for 5+ years.</p>
+
+    <h3>Speculation</h3>
+    <p>Speculation involves taking higher-than-normal risk in anticipation of making quick profits from price fluctuations. Speculators rely on price trends, market rumors, and technical patterns rather than fundamental value. They hold positions for short periods (days or weeks). Potential for both high profit and heavy loss. Example: Buying penny stocks or commodities futures hoping for a quick price jump.</p>
+
+    <h3>Gambling</h3>
+    <p>Gambling involves risking money on an event whose outcome is completely random or based purely on chance with no analytical foundation. There is no underlying asset or productive activity. The probability of loss is very high. Example: Betting on a cricket match or playing casino games.</p>
+
+    <table>
+      <tr><th>Basis</th><th>Investment</th><th>Speculation</th><th>Gambling</th></tr>
+      <tr><td>Risk</td><td>Low to Moderate</td><td>High</td><td>Very High</td></tr>
+      <tr><td>Time Horizon</td><td>Long-term</td><td>Short-term</td><td>Immediate</td></tr>
+      <tr><td>Basis of Decision</td><td>Fundamental Analysis</td><td>Price Trends/Tips</td><td>Pure Chance</td></tr>
+      <tr><td>Intent</td><td>Income + Growth</td><td>Quick Capital Gain</td><td>Thrill/Luck</td></tr>
+      <tr><td>Return Expectation</td><td>Moderate, Stable</td><td>High but Uncertain</td><td>Win-All/Lose-All</td></tr>
+      <tr><td>Example</td><td>Equity SIP</td><td>Intraday Trading</td><td>Lottery/Casino</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Q12/14/15: Investment Environment & Criteria -->
+<div class="q-card">
+  <div class="q-header">
+    <span class="q-num">Q 12 / 14 / 15 / 20</span>
+    <span class="q-text">Define investment environment, criteria for investment decision, and factors influencing investment alternatives.</span>
+  </div>
+  <div class="q-body">
+    <h3>Investment Environment</h3>
+    <p>The investment environment refers to the overall framework of institutions, markets, instruments, and regulations within which investment decisions are made. Its components include:</p>
+    <ul>
+      <li><strong>Financial Markets:</strong> Primary markets (IPOs), Secondary markets (Stock Exchanges like NSE, BSE), Money markets (short-term instruments), Capital markets (long-term securities).</li>
+      <li><strong>Financial Instruments:</strong> Equity shares, Debentures, Bonds, Mutual Funds, Derivatives, Government Securities.</li>
+      <li><strong>Financial Intermediaries:</strong> Brokers, Merchant Bankers, Custodians, Depositories (NSDL, CDSL), Rating Agencies (CRISIL).</li>
+      <li><strong>Regulatory Framework:</strong> SEBI (Securities and Exchange Board of India), RBI, IRDA, PFRDA.</li>
+      <li><strong>Economic Conditions:</strong> GDP growth, inflation rate, interest rates, and monetary policy all shape the investment environment.</li>
+    </ul>
+
+    <h3>Criteria for Investment Decision</h3>
+    <p>An investor evaluates potential investments using the following criteria:</p>
+    <ul>
+      <li><strong>Return:</strong> Expected yield – dividend yield, interest rate, or capital appreciation.</li>
+      <li><strong>Risk:</strong> The probability and extent of potential loss. Investors compare risk-adjusted returns.</li>
+      <li><strong>Safety / Security:</strong> Degree of protection of the principal amount.</li>
+      <li><strong>Liquidity:</strong> Ease of converting investment to cash when needed.</li>
+      <li><strong>Tax Benefits:</strong> Tax saving potential under relevant sections.</li>
+      <li><strong>Inflation Protection:</strong> Whether the investment's return beats inflation.</li>
+      <li><strong>Maturity Period:</strong> Alignment with the investor's time horizon.</li>
+    </ul>
+
+    <h3>Factors Influencing Selection of Investment Alternatives</h3>
+    <ul>
+      <li><strong>Age of Investor:</strong> Younger investors prefer growth; older investors prefer income and safety.</li>
+      <li><strong>Income & Wealth:</strong> Higher income allows more risk-taking and access to diverse instruments.</li>
+      <li><strong>Investment Horizon:</strong> Long-term investors can absorb market volatility and prefer equities.</li>
+      <li><strong>Market Conditions:</strong> Bull markets favor equities; bear markets push investors toward bonds and gold.</li>
+      <li><strong>Economic Factors:</strong> Inflation, interest rates, exchange rates influence return expectations.</li>
+      <li><strong>Investor Psychology:</strong> Risk appetite, past experiences, and behavioral biases affect choices.</li>
+      <li><strong>Government Policy:</strong> Tax incentives, subsidies, and regulations guide investment into certain sectors.</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     UNIT 2: RISK & RETURN
+═══════════════════════════════════════════ -->
+<div id="unit2"></div>
+<div class="section-title"><span class="num">UNIT 2</span> Risk & Return</div>
+
+<!-- Q1/8/19: Risk-Return Relationship -->
+<div class="q-card hot">
+  <div class="q-header">
+    <span class="q-num">Q 1 / 8 / 19</span>
+    <span class="q-text">Critically examine the relationship between risk and return.</span>
+    <span class="hot-tag">🔥 VERY LIKELY</span>
+  </div>
+  <div class="q-body">
+    <h3>Concept of Risk</h3>
+    <p>Risk in investment refers to the uncertainty or variability in returns. It is the possibility that the actual return from an investment will differ from the expected return – either positively (upside risk) or negatively (downside risk). Risk is measured using Standard Deviation, Beta, Variance, and Coefficient of Variation.</p>
+
+    <h3>Concept of Return</h3>
+    <p>Return is the reward for making an investment. It includes two components: (1) Income Return – dividends, interest, or rent received periodically, and (2) Capital Gain – appreciation in the market value of the investment. Total Return = (Income + Price Change) / Purchase Price × 100.</p>
+
+    <h3>The Risk-Return Relationship</h3>
+    <p>The fundamental principle of finance states that <em>risk and return are positively correlated</em> – an investor must accept higher risk to earn higher returns. This is captured by the Risk-Return Trade-off or the Capital Market Line (CML) in Modern Portfolio Theory.</p>
+    <ul>
+      <li>Government bonds (risk-free rate) offer the lowest return because they carry minimal default risk.</li>
+      <li>Corporate bonds offer higher interest than government bonds because companies may default.</li>
+      <li>Equity shares offer the highest long-term return but carry the highest risk (price volatility, business risk).</li>
+      <li>Derivatives (options, futures) are the most speculative and can yield extraordinary gains or total losses.</li>
+    </ul>
+
+    <h3>Risk-Return Matrix</h3>
+    <table>
+      <tr><th>Investment Type</th><th>Risk Level</th><th>Expected Return</th></tr>
+      <tr><td>Government Securities</td><td>Very Low</td><td>6–7%</td></tr>
+      <tr><td>Corporate Bonds</td><td>Low–Medium</td><td>8–10%</td></tr>
+      <tr><td>Blue-chip Equities</td><td>Medium</td><td>12–15%</td></tr>
+      <tr><td>Small-cap Stocks</td><td>High</td><td>15–25%+</td></tr>
+      <tr><td>Derivatives/Crypto</td><td>Very High</td><td>Unlimited/Total Loss</td></tr>
+    </table>
+
+    <h3>Optimizing Returns While Managing Risk</h3>
+    <p>Investors can optimize their risk-return position using the following strategies:</p>
+    <ul>
+      <li><strong>Diversification:</strong> Spreading investments across uncorrelated assets reduces unsystematic risk without proportionally reducing returns.</li>
+      <li><strong>Asset Allocation:</strong> Allocating funds between equity, debt, and cash based on risk tolerance optimizes the portfolio on the efficient frontier.</li>
+      <li><strong>Beta Management:</strong> Investors can adjust portfolio beta to increase/decrease sensitivity to market movements.</li>
+      <li><strong>Stop-loss Orders:</strong> Pre-setting exit points limits downside losses in volatile markets.</li>
+      <li><strong>Hedging:</strong> Using derivatives like options and futures to offset potential losses on existing positions.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q6/31/33: Systematic & Unsystematic Risk -->
+<div class="q-card hot">
+  <div class="q-header">
+    <span class="q-num">Q 6 / 31 / 33</span>
+    <span class="q-text">Explain systematic risk and unsystematic risk with examples.</span>
+    <span class="hot-tag">🔥 REPEATED 3x</span>
+  </div>
+  <div class="q-body">
+    <h3>Total Risk = Systematic Risk + Unsystematic Risk</h3>
+
+    <h3>Systematic Risk (Market Risk)</h3>
+    <p>Systematic risk is the risk that affects the entire market or a large segment of it. It arises from macroeconomic factors and cannot be eliminated through diversification. It is also called non-diversifiable risk or market risk. All investments are affected by it.</p>
+    <p><strong>Sources of Systematic Risk:</strong></p>
+    <ul>
+      <li><strong>Market Risk:</strong> Overall fluctuations in stock market prices due to investor sentiment, economic news, etc.</li>
+      <li><strong>Interest Rate Risk:</strong> Changes in interest rates affect bond prices inversely. When RBI raises rates, bond prices fall.</li>
+      <li><strong>Inflation Risk (Purchasing Power Risk):</strong> Rising inflation erodes the real value of returns.</li>
+      <li><strong>Political Risk:</strong> Government instability, war, policy changes affecting all markets.</li>
+      <li><strong>Exchange Rate Risk:</strong> For international investments, currency fluctuations affect returns.</li>
+    </ul>
+    <p><strong>Example:</strong> During COVID-19 in March 2020, the Sensex fell by 40%. All stocks – IT, pharma, banking – fell simultaneously. This was systematic risk that no diversification could prevent.</p>
+    <p><strong>Measured by:</strong> Beta (β) – Beta measures a security's sensitivity to market (systematic) risk movements.</p>
+
+    <h3>Unsystematic Risk (Company/Industry-Specific Risk)</h3>
+    <p>Unsystematic risk is specific to a particular company or industry. It arises from internal factors and can be reduced or eliminated through diversification. It is also called diversifiable risk or idiosyncratic risk.</p>
+    <p><strong>Sources of Unsystematic Risk:</strong></p>
+    <ul>
+      <li><strong>Business Risk:</strong> Uncertainty in a company's operating income due to competition, management failures, product obsolescence. Example: Nokia losing market share to smartphones.</li>
+      <li><strong>Financial Risk:</strong> Risk arising from a company's capital structure – high debt leads to high interest burden and possible default.</li>
+      <li><strong>Management Risk:</strong> Poor managerial decisions affecting company performance. Example: Satyam scam.</li>
+      <li><strong>Labor Risk:</strong> Strikes, lockouts disrupting production.</li>
+      <li><strong>Regulatory Risk:</strong> Government regulations specific to an industry (e.g., restrictions on pharmaceutical companies).</li>
+    </ul>
+    <p><strong>Example:</strong> If Infosys faces a major data breach, only Infosys stock falls, not the entire market.</p>
+
+    <table>
+      <tr><th>Basis</th><th>Systematic Risk</th><th>Unsystematic Risk</th></tr>
+      <tr><td>Nature</td><td>Market-wide</td><td>Company/Industry-specific</td></tr>
+      <tr><td>Diversifiable?</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Measured by</td><td>Beta (β)</td><td>Standard Deviation (residual)</td></tr>
+      <tr><td>Cause</td><td>Macro factors</td><td>Micro/firm factors</td></tr>
+      <tr><td>Examples</td><td>Recession, War, RBI rate hike</td><td>Strike, Fraud, Product recall</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Q7: Standard Deviation Numerical -->
+<div class="q-card hot">
+  <div class="q-header">
+    <span class="q-num">Q 7 / 17</span>
+    <span class="q-text">The returns of a stock over five years are 5%, 7%, 9%, 11%, and 13%. Calculate the Standard Deviation. Also explain measurement of risk using SD.</span>
+    <span class="hot-tag">🔥 NUMERICAL</span>
+  </div>
+  <div class="q-body">
+    <h3>Standard Deviation – Concept</h3>
+    <p>Standard Deviation (σ) measures the degree of variation or dispersion of returns from the mean (average) return. A higher SD means more variability = more risk. It is the most widely used absolute measure of total risk in investments.</p>
+
+    <div class="formula">σ = √[ Σ(Rᵢ − R̄)² / N ]</div>
+
+    <h3>Solved Numerical</h3>
+    <div class="solved">
+      <div class="solved-title">▶ STEP-BY-STEP SOLUTION</div>
+      <div class="step"><strong>Given:</strong> Returns = 5%, 7%, 9%, 11%, 13%</div>
+      <div class="step"><strong>Step 1 – Mean (R̄):</strong> (5+7+9+11+13)/5 = 45/5 = <strong>9%</strong></div>
+      <div class="step"><strong>Step 2 – Deviations from Mean (Rᵢ − R̄):</strong></div>
+      <table style="margin:10px 0;">
+        <tr><th>Year</th><th>Return (Rᵢ)</th><th>(Rᵢ − R̄)</th><th>(Rᵢ − R̄)²</th></tr>
+        <tr><td>1</td><td>5%</td><td>5−9 = −4</td><td>16</td></tr>
+        <tr><td>2</td><td>7%</td><td>7−9 = −2</td><td>4</td></tr>
+        <tr><td>3</td><td>9%</td><td>9−9 = 0</td><td>0</td></tr>
+        <tr><td>4</td><td>11%</td><td>11−9 = 2</td><td>4</td></tr>
+        <tr><td>5</td><td>13%</td><td>13−9 = 4</td><td>16</td></tr>
+        <tr><td colspan="3"><strong>Σ(Rᵢ − R̄)²</strong></td><td><strong>40</strong></td></tr>
+      </table>
+      <div class="step"><strong>Step 3 – Variance:</strong> 40/5 = 8</div>
+      <div class="step"><strong>Step 4 – Standard Deviation:</strong> σ = √8 = <strong>2.83%</strong></div>
+    </div>
+    <p><strong>Interpretation:</strong> The SD of 2.83% means that the stock's returns typically deviate by ±2.83% from the mean of 9%. A lower SD would indicate more stable/predictable returns, and vice versa.</p>
+
+    <h3>Uses of Standard Deviation in Risk Measurement</h3>
+    <ul>
+      <li>Comparing riskiness of two securities – the one with higher SD is riskier.</li>
+      <li>Used in Sharpe Ratio = (Rp − Rf) / σp to measure risk-adjusted return.</li>
+      <li>Forms the basis for Modern Portfolio Theory and Markowitz's efficient frontier.</li>
+      <li>Used to estimate the range within which returns will fall (normal distribution).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q13/18: Beta -->
+<div class="q-card hot">
+  <div class="q-header">
+    <span class="q-num">Q 13 / 18 / 29 / 32</span>
+    <span class="q-text">Explain Beta and Standard Deviation as tools for measuring risk. Solve: Covariance with market = 0.024, Market Variance = 0.015. Find Beta.</span>
+    <span class="hot-tag">🔥 REPEATED 4x</span>
+  </div>
+  <div class="q-body">
+    <h3>Beta (β) – The Market Risk Measure</h3>
+    <p>Beta measures the sensitivity of a security's return to changes in the overall market return. It specifically measures systematic (non-diversifiable) risk. Beta tells you how much a stock will move when the market moves by 1%.</p>
+
+    <div class="formula">β = Covariance(Stock, Market) / Variance(Market) = Cov(Ri, Rm) / σ²m</div>
+
+    <h3>Interpretation of Beta Values</h3>
+    <table>
+      <tr><th>Beta Value</th><th>Interpretation</th><th>Example</th></tr>
+      <tr><td>β = 1</td><td>Stock moves exactly with market</td><td>Index Fund</td></tr>
+      <tr><td>β &gt; 1</td><td>More volatile than market (aggressive)</td><td>Small-cap stocks</td></tr>
+      <tr><td>β &lt; 1</td><td>Less volatile than market (defensive)</td><td>FMCG stocks, Utilities</td></tr>
+      <tr><td>β = 0</td><td>No correlation with market</td><td>Treasury Bills</td></tr>
+      <tr><td>β &lt; 0</td><td>Moves opposite to market</td><td>Gold (sometimes)</td></tr>
+    </table>
+
+    <h3>Solved Numerical – Beta Calculation</h3>
+    <div class="solved">
+      <div class="solved-title">▶ STEP-BY-STEP SOLUTION</div>
+      <div class="step"><strong>Given:</strong> Covariance (Stock, Market) = 0.024 | Market Variance = 0.015</div>
+      <div class="step"><strong>Formula:</strong> β = Cov(Ri, Rm) / Var(Rm)</div>
+      <div class="step"><strong>Solution:</strong> β = 0.024 / 0.015 = <strong>1.6</strong></div>
+      <div class="step"><strong>Interpretation:</strong> A Beta of 1.6 means if the market rises by 10%, this stock is expected to rise by 16%. It is more volatile than the market – an aggressive/high-risk stock.</div>
+    </div>
+
+    <h3>Comparison: Beta vs Standard Deviation</h3>
+    <table>
+      <tr><th>Basis</th><th>Beta (β)</th><th>Standard Deviation (σ)</th></tr>
+      <tr><td>Measures</td><td>Systematic (market) risk</td><td>Total risk (systematic + unsystematic)</td></tr>
+      <tr><td>Used for</td><td>Diversified portfolio analysis</td><td>Individual security or undiversified portfolios</td></tr>
+      <tr><td>Benchmark</td><td>Market index</td><td>Mean return</td></tr>
+      <tr><td>Better for</td><td>CAPM, portfolio construction</td><td>Comparing total volatility of assets</td></tr>
+    </table>
+
+    <h3>Portfolio Beta</h3>
+    <p>Portfolio Beta is the weighted average of individual stock betas:</p>
+    <div class="formula">βp = Σ(Wᵢ × βᵢ)  where Wᵢ = weight of security i in the portfolio</div>
+    <p>A portfolio manager can increase beta to take advantage of a bull market, or reduce it in anticipation of a bear market.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     UNIT 3: PORTFOLIO MANAGEMENT
+═══════════════════════════════════════════ -->
+<div id="unit3"></div>
+<div class="section-title"><span class="num">UNIT 3</span> Portfolio Management & Diversification</div>
+
+<!-- Q9/21: Diversification -->
+<div class="q-card hot">
+  <div class="q-header">
+    <span class="q-num">Q 9 / 21</span>
+    <span class="q-text">What is diversification? Explain its advantages and how it reduces risk.</span>
+    <span class="hot-tag">🔥 IMPORTANT</span>
+  </div>
+  <div class="q-body">
+    <h3>Meaning of Diversification</h3>
+    <p>Diversification is the investment strategy of spreading investments across multiple assets, sectors, industries, and geographies so that the poor performance of one investment is offset by better performance of others. The core principle is: <em>"Don't put all your eggs in one basket."</em></p>
+    <p>Diversification works because different assets are not perfectly positively correlated – when one asset falls, another may rise or remain stable.</p>
+
+    <h3>How Diversification Reduces Risk</h3>
+    <p>Total portfolio risk has two components: Systematic Risk (cannot be diversified away) and Unsystematic Risk (can be reduced through diversification). As the number of uncorrelated securities in a portfolio increases, the unsystematic risk approaches zero.</p>
+    <p>Mathematically, portfolio variance for two assets:</p>
+    <div class="formula">σ²p = W₁²σ₁² + W₂²σ₂² + 2W₁W₂Cov(R₁,R₂)</div>
+    <p>When correlation (ρ) between assets is less than +1, the portfolio variance is less than the weighted average of individual variances. Perfect diversification benefit occurs when ρ = −1 (perfect negative correlation).</p>
+
+    <h3>Types of Diversification</h3>
+    <ul>
+      <li><strong>Asset Class Diversification:</strong> Combining equities, bonds, real estate, gold, and cash.</li>
+      <li><strong>Sector Diversification:</strong> Investing across IT, banking, pharma, FMCG, infrastructure sectors.</li>
+      <li><strong>Geographic Diversification:</strong> Investing in domestic and international markets.</li>
+      <li><strong>Time Diversification (Rupee Cost Averaging):</strong> Investing at regular intervals (SIP) across market cycles.</li>
+    </ul>
+
+    <h3>Advantages of Diversification</h3>
+    <ul>
+      <li><strong>Reduces Unsystematic Risk:</strong> Company-specific losses are neutralized by gains in other securities.</li>
+      <li><strong>Smoother Returns:</strong> Portfolio returns are less volatile compared to individual securities.</li>
+      <li><strong>Better Risk-Adjusted Returns:</strong> More return per unit of risk taken.</li>
+      <li><strong>Protection Against Industry Downturns:</strong> If one sector falls (e.g., banking crisis), other sectors buffer the portfolio.</li>
+      <li><strong>Psychological Comfort:</strong> Investors are less likely to make panic decisions when losses in one area are offset elsewhere.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q16/30: Portfolio Management -->
+<div class="q-card warm">
+  <div class="q-header">
+    <span class="q-num">Q 16 / 30</span>
+    <span class="q-text">Explain the importance of portfolio management and how to construct an efficient portfolio using Beta, diversification, and risk-return analysis.</span>
+    <span class="likely-tag">LIKELY</span>
+  </div>
+  <div class="q-body">
+    <h3>Importance of Portfolio Management</h3>
+    <p>Portfolio management is the art and science of selecting and overseeing a group of investments that meet the long-term financial objectives of an investor within acceptable risk levels. It is important because:</p>
+    <ul>
+      <li><strong>Risk Reduction:</strong> Through diversification, unsystematic risk is minimized.</li>
+      <li><strong>Maximizing Returns:</strong> Active management identifies opportunities to enhance returns.</li>
+      <li><strong>Liquidity Management:</strong> Ensures part of the portfolio is liquid for emergencies.</li>
+      <li><strong>Tax Efficiency:</strong> Tax-saving instruments and loss harvesting optimize after-tax returns.</li>
+      <li><strong>Goal Alignment:</strong> Portfolio is aligned with specific life goals – retirement, education, home purchase.</li>
+      <li><strong>Inflation Protection:</strong> Equities and real assets ensure real returns above inflation.</li>
+    </ul>
+
+    <h3>Constructing an Efficient Portfolio</h3>
+    <p><strong>Step 1 – Identify individual security betas:</strong> High-beta stocks (β&gt;1) are aggressive; low-beta stocks (β&lt;1) are defensive. Choose a mix based on market outlook.</p>
+    <p><strong>Step 2 – Apply Diversification:</strong> Select stocks from different sectors with low or negative correlation to reduce unsystematic risk.</p>
+    <p><strong>Step 3 – Risk-Return Analysis:</strong> Use the Capital Asset Pricing Model (CAPM) to determine if expected returns justify the risk:</p>
+    <div class="formula">Expected Return = Rf + β(Rm − Rf)</div>
+    <p>Where Rf = Risk-free rate, Rm = Market return, β = Beta of security. Securities offering returns above the Security Market Line (SML) are undervalued (buy); below SML are overvalued (sell).</p>
+    <p><strong>Step 4 – Portfolio Optimization (Markowitz Model):</strong> Choose the portfolio on the Efficient Frontier that offers maximum return for a given level of risk or minimum risk for a given level of return.</p>
+    <p><strong>Step 5 – Rebalance Periodically:</strong> As market conditions change, weights drift. Rebalancing restores the target allocation and maintains the desired risk-return profile.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     UNIT 4: FUNDAMENTAL ANALYSIS
+═══════════════════════════════════════════ -->
+<div id="unit4"></div>
+<div class="section-title"><span class="num">UNIT 4</span> Fundamental Analysis</div>
+
+<!-- Q10/22: Fundamental Analysis -->
+<div class="q-card hot">
+  <div class="q-header">
+    <span class="q-num">Q 10 / 22</span>
+    <span class="q-text">Explain the meaning, importance, and steps involved in fundamental analysis.</span>
+    <span class="hot-tag">🔥 IMPORTANT</span>
+  </div>
+  <div class="q-body">
+    <h3>Meaning of Fundamental Analysis</h3>
+    <p>Fundamental Analysis is a method of evaluating a security's intrinsic value by examining the economic, financial, and qualitative factors that affect it. The analyst studies the economy, industry, and company to determine whether a security is overvalued, undervalued, or fairly priced. It answers: "Is this stock worth buying at the current price?"</p>
+
+    <h3>Importance of Fundamental Analysis</h3>
+    <ul>
+      <li>Helps identify fundamentally strong companies for long-term investment.</li>
+      <li>Prevents overvaluation traps – investors don't buy stocks at inflated prices.</li>
+      <li>Provides intrinsic value as a benchmark for buy/sell decisions.</li>
+      <li>Useful for value investors (Warren Buffett style) seeking margin of safety.</li>
+      <li>Forms the basis of Investment Banking, Equity Research, and Credit Analysis.</li>
+    </ul>
+
+    <h3>Three Levels / Steps in Fundamental Analysis</h3>
+    <p>The EIC Framework: Economy → Industry → Company</p>
+
+    <h3>Level 1 – Economic Analysis</h3>
+    <p>The overall economic environment determines the direction of corporate profits and stock prices. Key indicators analyzed:</p>
+    <ul>
+      <li>GDP Growth Rate – a growing economy lifts corporate earnings.</li>
+      <li>Inflation Rate – high inflation erodes margins and raises interest rates.</li>
+      <li>Interest Rates (RBI Repo Rate) – lower rates stimulate borrowing and investment.</li>
+      <li>Fiscal & Monetary Policy – government spending and RBI policy affect liquidity.</li>
+      <li>Balance of Payments, Exchange Rates – affect export-oriented companies.</li>
+      <li>Business Cycle – identify whether the economy is in expansion, peak, recession, or recovery.</li>
+    </ul>
+
+    <h3>Level 2 – Industry Analysis</h3>
+    <p>Even in a good economy, some industries outperform others. Industry analysis uses Porter's Five Forces:</p>
+    <ul>
+      <li>Threat of new entrants (barriers to entry)</li>
+      <li>Bargaining power of suppliers and buyers</li>
+      <li>Threat of substitutes</li>
+      <li>Intensity of competitive rivalry</li>
+    </ul>
+    <p>Additionally, the industry life cycle (pioneering, growth, maturity, decline) helps determine future growth prospects. Growth industries (EV, AI, renewable energy) are preferred over declining ones.</p>
+
+    <h3>Level 3 – Company Analysis</h3>
+    <p>The final and most detailed step involves analyzing the specific company:</p>
+    <ul>
+      <li><strong>Financial Statement Analysis:</strong> P&L, Balance Sheet, Cash Flow Statement – growth in revenues, profits, assets.</li>
+      <li><strong>Ratio Analysis:</strong> P/E Ratio, EPS, ROE, Debt-Equity Ratio, Current Ratio – comparing with peers and historical trends.</li>
+      <li><strong>Management Quality:</strong> Track record, corporate governance, vision.</li>
+      <li><strong>Competitive Advantage (Moat):</strong> Brand, patents, network effect, cost advantage.</li>
+      <li><strong>Valuation:</strong> Comparing intrinsic value (DCF analysis) with current market price. If market price &lt; intrinsic value → undervalued → Buy.</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     UNIT 5: TECHNICAL ANALYSIS
+═══════════════════════════════════════════ -->
+<div id="unit5"></div>
+<div class="section-title"><span class="num">UNIT 5</span> Technical Analysis</div>
+
+<!-- Q11: Technical Analysis -->
+<div class="q-card hot">
+  <div class="q-header">
+    <span class="q-num">Q 11 / 25</span>
+    <span class="q-text">Explain technical analysis, its basic principles, and technical tools including moving averages, oscillators, line charts, bar charts, and candlestick charts.</span>
+    <span class="hot-tag">🔥 VERY LIKELY</span>
+  </div>
+  <div class="q-body">
+    <h3>Meaning of Technical Analysis</h3>
+    <p>Technical Analysis is the study of past market data – primarily price and volume – to forecast future price movements. Unlike fundamental analysis which asks "What is the intrinsic value?", technical analysis asks "Where is the price going next based on historical patterns?" It is used for timing entry and exit in the market.</p>
+
+    <h3>Basic Principles / Assumptions of Technical Analysis</h3>
+    <ul>
+      <li><strong>Market discounts everything:</strong> All available information (economic, political, psychological) is already reflected in the market price. Analysts only need to study price behavior.</li>
+      <li><strong>Prices move in trends:</strong> Prices move in identifiable uptrends, downtrends, or sideways trends. The trend is your friend – trade in the direction of the trend.</li>
+      <li><strong>History repeats itself:</strong> Market participants react similarly to similar situations. Price patterns repeat over time due to human psychology (fear and greed).</li>
+      <li><strong>Volume confirms trends:</strong> A rising price with increasing volume confirms a strong uptrend. A rising price on falling volume signals a weak trend.</li>
+    </ul>
+
+    <h3>Technical Tools</h3>
+
+    <h3>1. Line Chart</h3>
+    <p>A line chart connects closing prices of a security over time with a continuous line. It is the simplest chart type.</p>
+    <p><strong>Advantages:</strong> Easy to read and understand; ideal for identifying the overall trend; reduces visual noise from intra-day fluctuations; best for long-term trend analysis. Useful for comparing performance of multiple securities on the same chart.</p>
+
+    <h3>2. Bar Chart (OHLC Chart)</h3>
+    <p>A bar chart represents four data points for each time period: Open, High, Low, and Close (OHLC). A vertical bar shows the High and Low range; a small horizontal tick to the left shows the Open price; and a tick to the right shows the Close price.</p>
+    <p><strong>Advantages:</strong> Provides more information than a line chart; shows intra-period price volatility; helps identify reversal patterns and key support/resistance levels; widely used in professional trading.</p>
+
+    <h3>3. Candlestick Chart</h3>
+    <p>Developed in Japan in the 18th century, candlestick charts display OHLC data using a rectangular body (difference between open and close) with wicks/shadows (high and low). A green/white candle = Close &gt; Open (bullish). A red/black candle = Close &lt; Open (bearish).</p>
+    <p><strong>Advantages:</strong> Visually intuitive; enables pattern recognition (Doji, Hammer, Engulfing, Morning Star, Dark Cloud Cover); reveals market sentiment quickly; widely used in short-term and intraday trading; more information at a glance than bar charts.</p>
+
+    <h3>4. Moving Averages (MA)</h3>
+    <p>A Moving Average smoothens price data by calculating the average price over a specified period. It filters out random noise and helps identify the underlying trend direction.</p>
+    <ul>
+      <li><strong>Simple Moving Average (SMA):</strong> Equal weight to all periods. E.g., 50-day SMA = Average of last 50 closing prices.</li>
+      <li><strong>Exponential Moving Average (EMA):</strong> Greater weight to recent prices, more responsive to new information.</li>
+    </ul>
+    <p><strong>Trading Signals:</strong> When the short-term MA (e.g., 20-day) crosses above the long-term MA (e.g., 50-day), it's called a Golden Cross – a bullish buy signal. The reverse (Death Cross) is bearish. MAs also act as dynamic support and resistance levels.</p>
+
+    <h3>5. Oscillators</h3>
+    <p>Oscillators are technical indicators that fluctuate within a fixed range (e.g., 0–100) and are used to identify overbought or oversold conditions and potential reversal points – especially useful in sideways/ranging markets.</p>
+    <ul>
+      <li><strong>RSI (Relative Strength Index):</strong> Ranges from 0–100. RSI &gt; 70 = overbought (potential sell); RSI &lt; 30 = oversold (potential buy). Developed by Welles Wilder.</li>
+      <li><strong>MACD (Moving Average Convergence Divergence):</strong> Shows the relationship between two EMAs. When MACD line crosses above Signal line → bullish; below → bearish.</li>
+      <li><strong>Stochastic Oscillator:</strong> Compares closing price to price range over a period. Used to identify momentum shifts.</li>
+    </ul>
+
+    <table>
+      <tr><th>Tool</th><th>Type</th><th>Best Used For</th></tr>
+      <tr><td>Line Chart</td><td>Chart</td><td>Overall trend identification</td></tr>
+      <tr><td>Bar Chart</td><td>Chart</td><td>OHLC analysis, volatility</td></tr>
+      <tr><td>Candlestick</td><td>Chart</td><td>Pattern recognition, sentiment</td></tr>
+      <tr><td>Moving Averages</td><td>Trend Indicator</td><td>Trend following, crossover signals</td></tr>
+      <tr><td>RSI/MACD</td><td>Oscillator/Momentum</td><td>Overbought/oversold, reversal</td></tr>
+    </table>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     COMMON QUESTIONS ANALYSIS
+═══════════════════════════════════════════ -->
+<div id="common"></div>
+<div class="section-title"><span class="num">ANALYSIS</span> Common & Repeated Questions</div>
+
+<div class="common-grid">
+  <div class="common-card">
+    <div class="common-card-title">🔁 Exact Duplicates (Same Q, Multiple Numbers)</div>
+    <ul>
+      <li><span class="dot"></span>Q2 = Q24 = Q27 — Define Investment + Features</li>
+      <li><span class="dot"></span>Q26 = Q28 — Objectives of Investment</li>
+      <li><span class="dot"></span>Q6 = Q31 = Q33 — Systematic & Unsystematic Risk</li>
+      <li><span class="dot"></span>Q29 = Q32 — Beta & its importance</li>
+    </ul>
+  </div>
+  <div class="common-card">
+    <div class="common-card-title">🔗 Overlapping / Merged Questions</div>
+    <ul>
+      <li><span class="dot"></span>Q1, Q8, Q19 — Risk-Return Relationship</li>
+      <li><span class="dot"></span>Q10, Q22 — Fundamental Analysis</li>
+      <li><span class="dot"></span>Q13, Q18, Q29, Q32 — Beta (concept + numerical)</li>
+      <li><span class="dot"></span>Q7, Q17 — Standard Deviation (concept + numerical)</li>
+      <li><span class="dot"></span>Q23, Q34, Q35, Q25 — Technical Charts & Tools</li>
+      <li><span class="dot"></span>Q14, Q15, Q20 — Investment Decision Factors</li>
+    </ul>
+  </div>
+  <div class="common-card">
+    <div class="common-card-title">📊 Questions by Unit (Weightage)</div>
+    <ul>
+      <li><span class="dot"></span>Investment Basics — 8 questions (23%)</li>
+      <li><span class="dot"></span>Risk & Return — 10 questions (29%)</li>
+      <li><span class="dot"></span>Portfolio Management — 6 questions (17%)</li>
+      <li><span class="dot"></span>Fundamental Analysis — 4 questions (11%)</li>
+      <li><span class="dot"></span>Technical Analysis — 7 questions (20%)</li>
+    </ul>
+  </div>
+  <div class="common-card">
+    <div class="common-card-title">💡 Topics Most Repeated</div>
+    <ul>
+      <li><span class="dot"></span>Beta — 4 different question numbers</li>
+      <li><span class="dot"></span>Investment Definition — 3 question numbers</li>
+      <li><span class="dot"></span>Systematic/Unsystematic Risk — 3 numbers</li>
+      <li><span class="dot"></span>Risk-Return Relationship — 3 numbers</li>
+      <li><span class="dot"></span>Technical Charts — 4 questions</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     TOP 10 PREDICTIONS
+═══════════════════════════════════════════ -->
+<div id="predict"></div>
+<div class="predict-box">
+  <div class="predict-title">🔥 Top 10 Most Likely Exam Questions</div>
+  <div class="predict-sub">Based on repetition frequency, topic weightage, marks distribution, and exam pattern analysis. 5 will come, each 8 marks — these are your highest-probability bets.</div>
+
+  <div class="predict-item">
+    <div class="predict-rank">#1</div>
+    <div class="predict-content">
+      <div class="predict-q">Explain Beta and Standard Deviation as tools for measuring risk. Compare their usefulness + solve numerical (Cov=0.024, Market Var=0.015)</div>
+      <div class="predict-why">Reason: Beta is repeated 4 times (Q13/18/29/32). Includes a direct numerical problem, making it high-value and highly testable.</div>
+    </div>
+  </div>
+
+  <div class="predict-item">
+    <div class="predict-rank">#2</div>
+    <div class="predict-content">
+      <div class="predict-q">Explain Systematic and Unsystematic Risk with examples.</div>
+      <div class="predict-why">Reason: Repeated 3 times (Q6/31/33). Fundamental to understanding risk — very likely to appear in every exam.</div>
+    </div>
+  </div>
+
+  <div class="predict-item">
+    <div class="predict-rank">#3</div>
+    <div class="predict-content">
+      <div class="predict-q">Critically examine the relationship between risk and return. How can investors optimize returns while managing risk?</div>
+      <div class="predict-why">Reason: Appears 3 times (Q1/8/19). The cornerstone concept of investment management. Always asked.</div>
+    </div>
+  </div>
+
+  <div class="predict-item">
+    <div class="predict-rank">#4</div>
+    <div class="predict-content">
+      <div class="predict-q">Evaluate technical tools — moving averages, oscillators, line chart, bar chart, and candlestick chart in predicting market trends.</div>
+      <div class="predict-why">Reason: Q25 asks for all tools together (8 marks). Q23, Q34, Q35 also cover parts of it — the topic has maximum coverage in technical analysis unit.</div>
+    </div>
+  </div>
+
+  <div class="predict-item">
+    <div class="predict-rank">#5</div>
+    <div class="predict-content">
+      <div class="predict-q">Explain the steps involved in Fundamental Analysis (EIC Framework — Economy, Industry, Company Analysis).</div>
+      <div class="predict-why">Reason: Q10/22 — fundamental analysis is a separate unit topic and essential for 8-mark descriptive answers.</div>
+    </div>
+  </div>
+
+  <div class="predict-item">
+    <div class="predict-rank">#6</div>
+    <div class="predict-content">
+      <div class="predict-q">Define Investment. Explain its meaning, features, and objectives.</div>
+      <div class="predict-why">Reason: Repeated 3 times (Q2/24/27) + objectives asked separately (Q26/28). The most basic and frequently asked question across all exams.</div>
+    </div>
+  </div>
+
+  <div class="predict-item">
+    <div class="predict-rank">#7</div>
+    <div class="predict-content">
+      <div class="predict-q">Calculate Standard Deviation for returns 5%, 7%, 9%, 11%, 13% and explain risk measurement using SD.</div>
+      <div class="predict-why">Reason: Q7/17 — direct numerical with theory. Examiners love combining calculation with explanation for 8 marks.</div>
+    </div>
+  </div>
+
+  <div class="predict-item">
+    <div class="predict-rank">#8</div>
+    <div class="predict-content">
+      <div class="predict-q">What is diversification? Explain its advantages and how it reduces risk in a portfolio.</div>
+      <div class="predict-why">Reason: Q9/21 — diversification is the practical solution to risk and directly links to portfolio theory. Always relevant.</div>
+    </div>
+  </div>
+
+  <div class="predict-item">
+    <div class="predict-rank">#9</div>
+    <div class="predict-content">
+      <div class="predict-q">Explain the difference between Investment, Speculation, and Gambling with a comparative table.</div>
+      <div class="predict-why">Reason: Q5 — a classic distinction question. Frequently appears in investment management papers for conceptual clarity testing.</div>
+    </div>
+  </div>
+
+  <div class="predict-item">
+    <div class="predict-rank">#10</div>
+    <div class="predict-content">
+      <div class="predict-q">Analyze the investment decision-making process. Discuss major factors influencing the selection of suitable investment alternatives.</div>
+      <div class="predict-why">Reason: Q20 is a combined analytical question covering Q14 and Q15. "Analyze" questions are common for 8-mark long answers.</div>
+    </div>
+  </div>
+</div>
+
+<div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 32px;">
+  <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); letter-spacing: 2px; margin-bottom: 12px;">📌 EXAM STRATEGY</p>
+  <p>Since <strong>5 questions come out of 10</strong>, prepare these top 10 and attempt any 5 you're most comfortable with. Notice that <strong>numericals</strong> (Beta + SD) are almost certain — they are objective, unique, and worth full marks if solved correctly. Always include formulas, step-by-step working, and a conclusion/interpretation for full 8-mark credit.</p>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  Investment Management · Complete Study Guide · All 35 Questions · Top 10 Predicted · 8 Marks Format
+</footer>
+
+</body>
+</html>
